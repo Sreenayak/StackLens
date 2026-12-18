@@ -1,9 +1,9 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
-import { AddDocumentModal } from './components/AddDocumentModal';
+import { AddDocumentModal } from './components/AddDocumentModel';
 import { ChatWorkspace } from './components/ChatWorkspace';
 import { CodeReviewerView } from './components/CodeReviewerView';
-import { InspectorPanel } from './components/InspectorPanel';
+import { InspectorPanel } from './components/InspecterPanel';
 import { KnowledgeBaseView } from './components/KnowledgeBaseView';
 import { PromptLabView } from './components/PromptLabView';
 import { SidebarSources } from './components/SidebarSources';
