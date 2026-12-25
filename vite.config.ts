@@ -6,8 +6,13 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    // IMPORTANT: Replace with your GitHub repository name
+    // CHANGE THIS TO YOUR GITHUB REPOSITORY NAME
     base: '/StackLens/',
+
+    build: {
+      outDir: 'dist',
+      emptyOutDir: true,
+    },
 
     plugins: [
       react(),
@@ -17,14 +22,19 @@ export default defineConfig(() => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
 
-        closeBundle(error) {
+        closeBundle(error?: Error): void {
           if (error) {
             return;
           }
 
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
+          const distDir =
+            path.resolve(__dirname, 'dist');
+
+          const srcAssets =
+            path.resolve(__dirname, 'src/assets');
+
+          const distAssets =
+            path.resolve(distDir, 'src/assets');
 
           if (
             fs.existsSync(distDir) &&
